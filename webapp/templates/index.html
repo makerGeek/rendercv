@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RenderCV - Create Your Professional CV</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <!-- CodeMirror for YAML editing -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/monokai.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/yaml/yaml.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 RenderCV</h1>
+            <p class="subtitle">Create Your Professional CV with YAML</p>
+        </header>
+
+        <div class="main-content">
+            <div class="editor-panel">
+                <div class="panel-header">
+                    <h2>CV Editor</h2>
+                    <div class="controls">
+                        <select id="themeSelect" class="theme-select">
+                            <option value="">Select a theme...</option>
+                        </select>
+                        <label for="fileUpload" class="btn btn-secondary">
+                            📁 Upload YAML
+                            <input type="file" id="fileUpload" accept=".yaml,.yml" style="display: none;">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="editor-container">
+                    <textarea id="yamlEditor"></textarea>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="generatePdf" class="btn btn-primary">
+                        📄 Generate PDF
+                    </button>
+                    <button id="generateTypst" class="btn btn-secondary">
+                        📝 Generate Typst
+                    </button>
+                    <button id="generateMarkdown" class="btn btn-secondary">
+                        📋 Generate Markdown
+                    </button>
+                    <button id="generateHtml" class="btn btn-secondary">
+                        🌐 Generate HTML
+                    </button>
+                </div>
+            </div>
+
+            <div class="preview-panel">
+                <div class="panel-header">
+                    <h2>Preview</h2>
+                    <button id="clearPreview" class="btn btn-secondary btn-sm">Clear</button>
+                </div>
+
+                <div id="previewContainer" class="preview-container">
+                    <div class="preview-placeholder">
+                        <p>👈 Select a theme or start editing to preview your CV</p>
+                        <p class="help-text">Your generated CV will appear here</p>
+                    </div>
+                </div>
+
+                <div id="errorContainer" class="error-container" style="display: none;">
+                    <h3>⚠️ Validation Errors</h3>
+                    <div id="errorList"></div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Powered by <a href="https://github.com/rendercv/rendercv" target="_blank">RenderCV</a> |
+            <a href="https://docs.rendercv.com" target="_blank">Documentation</a></p>
+        </footer>
+    </div>
+
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="spinner"></div>
+        <p>Generating your CV...</p>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

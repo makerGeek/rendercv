@@ -1,0 +1,12 @@
+# RenderCV Web App Requirements
+
+# FastAPI and server
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+python-multipart>=0.0.18
+
+# RenderCV with full dependencies
+rendercv[full]>=2.3
+
+# Jinja2 templates
+jinja2>=3.1.6
